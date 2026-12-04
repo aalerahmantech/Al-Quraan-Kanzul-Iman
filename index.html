@@ -1,5 +1,6 @@
 <!doctype html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QURAN DIGITAL LIBRARY | QDL</title>
 <style>
+@font-face{font-family:'QDLQuranWeb2';src:url('fonts/QDLQuranMajeedWeb2.ttf') format('truetype');font-weight:normal;font-style:normal;font-display:swap;}
 @font-face{font-family:'QDLQuranWeb';src:url(fonts/QDLQuranWeb.ttf) format('truetype');font-display:swap;}
 @font-face{font-family:'QDLQuranMajeed2';src:url(fonts/QDLQuranMajeed2.ttf) format('truetype');font-display:swap;}
 
@@ -254,6 +255,18 @@ header.top .brand-ar{white-space:nowrap!important}
 @media(max-width:850px){.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-panel{top:62px}.settings-panel-backdrop{inset:62px 0 0}}
 @media(max-width:560px){.settings-grid{grid-template-columns:1fr}.top{padding:0 12px}.top-actions{gap:5px}.top-actions .btn{padding:8px 9px;font-size:12px}.settings-panel{padding:16px;max-height:calc(100vh - 72px)}}
 
+/* QDL SETTINGS REFINEMENT */
+
+.setting-help{font-size:12px;color:var(--muted);line-height:1.6;margin-top:-5px}
+.settings-grid{grid-template-columns:repeat(2,minmax(220px,1fr));gap:22px 28px}
+.setting-field select,.setting-field input:not([type=range]){box-sizing:border-box;width:100%;min-height:44px}
+.size-control{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;align-items:center}
+.size-control input[type=range]{width:100%;min-height:30px;padding:0;accent-color:var(--green)}
+.size-number-wrap{display:flex;align-items:center;gap:5px;direction:ltr}
+.size-number{width:65px!important;min-height:40px!important;text-align:center;direction:ltr}
+.size-number-wrap>span{font-size:12px;color:var(--muted)}
+@media(max-width:560px){.settings-grid{grid-template-columns:1fr}.settings-panel{padding:16px 14px 20px;max-height:calc(100vh - 76px)}.size-control{grid-template-columns:minmax(0,1fr) 88px}}
+
 </style></head><body><header class="top"><div class="brand"><div class="brand-copy"><b dir="ltr">QURAN DIGITAL LIBRARY</b><small dir="ltr">QDL · DIGITAL QURAN READER</small><span class="brand-ar" dir="rtl">الْقُرْآنُ الْكَرِيمُ</span></div></div><div class="top-actions"><button class="btn resume-btn" id="resumeReading" type="button">مطالعہ جاری رکھیں</button><button class="btn" id="settingsToggle" type="button" aria-expanded="false">⚙ نظامِ سیٹنگز</button><button class="btn" id="openBookmarks">★ میرے بک مارکس <span id="bookmarkCount">0</span></button><button class="btn hide" id="topSearch">⌕ تلاش</button><select class="btn theme-select" id="themeSelect" aria-label="رنگ اور تھیم منتخب کریں"><option value="light">لائٹ</option><option value="dark">ڈارک</option><option value="emerald">ایمرلڈ</option><option value="ocean">اوشن</option><option value="sepia">سیپیا</option><option value="rose">روز</option><option value="purple">پرپل</option><option value="midnight">مڈنائٹ</option><option value="sand">سینڈ</option><option value="slate">سلیٹ</option></select></div></header>
 <div class="shell"><aside class="side">
 <div class="sidehead"><strong id="sideTitle">فہرستِ سورت</strong><span class="muted" id="sideCount">114 سورتیں</span></div>
@@ -266,12 +279,12 @@ header.top .brand-ar{white-space:nowrap!important}
 <section class="settings-panel" id="settingsPanel" aria-label="نظامِ سیٹنگز" aria-hidden="true">
  <div class="settings-head"><h2>⚙ نظامِ سیٹنگز</h2><button class="btn" id="closeSettings" type="button">بند کریں ✕</button></div>
  <div class="settings-grid">
-  <div class="setting-field"><label for="mode">مطالعے کا انداز</label><select id="mode"> <option value="both">عربی + اردو ترجمہ</option><option value="ar">صرف عربی</option><option value="ur">صرف اردو ترجمہ</option></select></div>
-  <div class="setting-field"><label for="arFont">قرآنی متن کا عربی فونٹ</label><select id="arFont"><option value="QDLQuranWeb">Al Qalam Quran Majeed Web</option><option value="QDLQuranMajeed2">Al Qalam Quran Majeed 2 Regular</option><option value="QDLAlMajeed">Al Majeed Quranic Font</option><option value="QDLAlMushaf">Al Mushaf Quran</option><option value="QDLMuhammadi">Muhammadi Quranic Font</option><option value="QuranWeb2">Al Qalam Quran Majeed Web2 (اگر سسٹم میں نصب ہو)</option><option value="serif">Serif</option></select></div>
-  <div class="setting-field"><label for="urFont">اردو ترجمہ کا فونٹ</label><select id="urFont"><option value="QDLAlvi">Alvi Nastaleeq (Al-Qalam Alvi)</option><option value="QDLJameel">Jameel Noori Nastaleeq</option><option value="QDLJameelKasheeda">Jameel Noori Nastaleeq Kasheeda</option><option value="QDLTaj">Al-Qalam Taj Nastaleeq</option><option value="QDLEmad">Urdu Emad Nastaliq</option><option value="QDLPhotex">Photex Decorative Nastaliq</option><option value="QDLShekari">Shekari Font</option><option value="serif">Serif</option></select></div>
+  <div class="setting-field"><label for="mode">مطالعے کا انداز</label><small class="setting-help">مطالعہ کا انداز منتخب کریں</small><select id="mode"> <option value="both">عربی + اردو ترجمہ</option><option value="ar">صرف عربی</option><option value="ur">صرف اردو ترجمہ</option></select></div>
+  <div class="setting-field"><label for="arFont">قرآنی متن کا فونٹ</label><small class="setting-help">عربی فونٹ منتخب کریں</small><select id="arFont"><option value="QDLQuranWeb">Al Qalam Quran Majeed Web</option><option value="QDLQuranMajeed2">Al Qalam Quran Majeed 2 Regular</option><option value="QDLAlMajeed">Al Majeed Quranic Font</option><option value="QDLAlMushaf">Al Mushaf Quran</option><option value="QDLMuhammadi">Muhammadi Quranic Font</option><option value="QDLQuranWeb2">Al Qalam Quran Majeed Web2</option><option value="serif">Serif</option></select></div>
+  <div class="setting-field"><label for="urFont">ترجمہ کا فونٹ</label><small class="setting-help">اردو فونٹ منتخب کریں</small><select id="urFont"><option value="QDLAlvi">Alvi Nastaleeq (Al-Qalam Alvi)</option><option value="QDLJameel">Jameel Noori Nastaleeq</option><option value="QDLJameelKasheeda">Jameel Noori Nastaleeq Kasheeda</option><option value="QDLTaj">Al-Qalam Taj Nastaleeq</option><option value="QDLEmad">Urdu Emad Nastaliq</option><option value="QDLPhotex">Photex Decorative Nastaliq</option><option value="QDLShekari">Shekari Font</option><option value="serif">Serif</option></select></div>
   <hr class="settings-divider">
-  <div class="setting-field"><label for="arSizeRange">عربی فونٹ سائز</label><div class="size-control"><input id="arSizeRange" type="range" min="18" max="60" step="1"><span class="size-value" id="arSizeValue">32 px</span></div></div>
-  <div class="setting-field"><label for="urSizeRange">اردو فونٹ سائز</label><div class="size-control"><input id="urSizeRange" type="range" min="12" max="36" step="1"><span class="size-value" id="urSizeValue">18 px</span></div></div>
+  <div class="setting-field"><label for="arSizeRange">عربی فونٹ سائز</label><div class="size-control"><input id="arSizeRange" type="range" min="18" max="60" step="1" aria-label="عربی فونٹ سائز"><div class="size-number-wrap"><input id="arSizeNumber" class="size-number" type="number" min="18" max="60" step="1" value="32" aria-label="عربی فونٹ سائز عددی طور پر"><span>px</span></div></div></div>
+  <div class="setting-field"><label for="urSizeRange">اردو فونٹ سائز</label><div class="size-control"><input id="urSizeRange" type="range" min="12" max="36" step="1" aria-label="اردو فونٹ سائز"><div class="size-number-wrap"><input id="urSizeNumber" class="size-number" type="number" min="12" max="36" step="1" value="18" aria-label="اردو فونٹ سائز عددی طور پر"><span>px</span></div></div></div>
   <div class="setting-field"><label for="gotoRef">براہِ راست آیت پر جائیں</label><div style="display:flex;gap:8px"><input id="gotoRef" type="text" placeholder="مثلاً 2:104"><button class="btn" id="gotoBtn" type="button">جائیں</button></div></div>
  </div>
  <div class="settings-actions"><button class="btn" id="settingsDone" type="button">مکمل</button></div>
@@ -304,7 +317,7 @@ function restoreQdlSettings(){
  const validUr=['QDLAlvi','QDLJameel','QDLJameelKasheeda','QDLTaj','QDLEmad','QDLPhotex','QDLShekari','serif'];
  if(validAr.includes(qdlSavedSettings.arabicFont))$('arFont').value=qdlSavedSettings.arabicFont;
  if(validUr.includes(qdlSavedSettings.urduFont))$('urFont').value=qdlSavedSettings.urduFont;
- $('arFont').value=$('arFont').value||'QDLQuranWeb';
+ $('arFont').value=$('arFont').value||'QDLQuranWeb2';
  $('urFont').value=$('urFont').value||'QDLAlvi';
  applyQdlFonts();
  $('arFont').addEventListener('change',()=>{applyQdlFonts();saveQdlSettings()});
@@ -374,7 +387,12 @@ const QDL_LAST_READ_KEY='qdl-last-read-v1';
 function saveLastRead(surah,ayah){try{localStorage.setItem(QDL_LAST_READ_KEY,JSON.stringify({surah:Number(surah),ayah:Number(ayah),savedAt:new Date().toISOString()}))}catch(e){}}
 function getLastRead(){try{return JSON.parse(localStorage.getItem(QDL_LAST_READ_KEY)||'null')}catch(e){return null}}
 function updateResumeButton(){const r=getLastRead();const b=$('resumeReading');if(!b)return;if(r&&r.surah&&r.ayah){b.textContent=`مطالعہ جاری رکھیں (${r.surah}:${r.ayah})`;b.disabled=false}else{b.textContent='مطالعہ جاری رکھیں';b.disabled=true}}
-function syncSizeControls(){if($('arSizeRange'))$('arSizeRange').value=arabicSize;if($('urSizeRange'))$('urSizeRange').value=urduSize;if($('arSizeValue'))$('arSizeValue').textContent=arabicSize+' px';if($('urSizeValue'))$('urSizeValue').textContent=urduSize+' px'}
+function syncSizeControls(){
+ if($('arSizeRange'))$('arSizeRange').value=arabicSize;
+ if($('urSizeRange'))$('urSizeRange').value=urduSize;
+ if($('arSizeNumber'))$('arSizeNumber').value=arabicSize;
+ if($('urSizeNumber'))$('urSizeNumber').value=urduSize;
+}
 function renderChapter(){
  const s=DATA[selected];$('chapterName').textContent='سُوْرَةُ '+s.name;
  $('chapterMeta').textContent=`سورت نمبر ${s.id} · ${s.count} آیات`;
@@ -428,8 +446,20 @@ $('settingsToggle').onclick=()=>setSettingsOpen(!$('settingsPanel').classList.co
 $('closeSettings').onclick=$('settingsDone').onclick=()=>setSettingsOpen(false);
 $('settingsBackdrop').onclick=()=>setSettingsOpen(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setSettingsOpen(false)});
-$('arSizeRange').addEventListener('input',e=>{arabicSize=Number(e.target.value);syncSizeControls();saveQdlSettings();document.querySelectorAll('.arabic').forEach(x=>x.style.fontSize=arabicSize+'px')});
-$('urSizeRange').addEventListener('input',e=>{urduSize=Number(e.target.value);syncSizeControls();saveQdlSettings();document.querySelectorAll('.urdu').forEach(x=>x.style.fontSize=urduSize+'px')});
+function applyArabicSize(value){
+ const n=Math.min(60,Math.max(18,Math.round(Number(value)||32)));
+ arabicSize=n;syncSizeControls();saveQdlSettings();
+ document.querySelectorAll('.arabic').forEach(x=>x.style.fontSize=arabicSize+'px');
+}
+function applyUrduSize(value){
+ const n=Math.min(36,Math.max(12,Math.round(Number(value)||18)));
+ urduSize=n;syncSizeControls();saveQdlSettings();
+ document.querySelectorAll('.urdu').forEach(x=>x.style.fontSize=urduSize+'px');
+}
+$('arSizeRange').addEventListener('input',e=>applyArabicSize(e.target.value));
+$('urSizeRange').addEventListener('input',e=>applyUrduSize(e.target.value));
+$('arSizeNumber').addEventListener('change',e=>applyArabicSize(e.target.value));
+$('urSizeNumber').addEventListener('change',e=>applyUrduSize(e.target.value));
 $('resumeReading').onclick=()=>{const r=getLastRead();if(r)goToAyah(r.surah,r.ayah)};
 syncSizeControls();updateResumeButton();
 updateBookmarkCount();renderList();renderJuzList();renderChapter();
