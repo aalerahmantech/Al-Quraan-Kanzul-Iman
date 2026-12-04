@@ -436,7 +436,12 @@ function applyTheme(name){
 }
 themePicker.onchange=e=>applyTheme(e.target.value);
 let savedTheme='light';try{savedTheme=localStorage.getItem('qdl-theme')||'light'}catch(e){}
-applyTheme(savedTheme);$('larger').onclick=()=>{arabicSize=Math.min(60,arabicSize+2);saveQdlSettings();renderChapter()};$('smaller').onclick=()=>{arabicSize=Math.max(18,arabicSize-2);saveQdlSettings();renderChapter()};$('urduLarger').onclick=()=>{urduSize=Math.min(36,urduSize+1);saveQdlSettings();renderChapter()};$('urduSmaller').onclick=()=>{urduSize=Math.max(12,urduSize-1);saveQdlSettings();renderChapter()};$('topSearch').onclick=()=>$('ayahSearchInput').focus();
+applyTheme(savedTheme);// Legacy toolbar size buttons are optional in this layout; guard them so missing buttons cannot stop Quran rendering.
+if($('larger'))$('larger').onclick=()=>{arabicSize=Math.min(60,arabicSize+2);saveQdlSettings();renderChapter()};
+if($('smaller'))$('smaller').onclick=()=>{arabicSize=Math.max(18,arabicSize-2);saveQdlSettings();renderChapter()};
+if($('urduLarger'))$('urduLarger').onclick=()=>{urduSize=Math.min(36,urduSize+1);saveQdlSettings();renderChapter()};
+if($('urduSmaller'))$('urduSmaller').onclick=()=>{urduSize=Math.max(12,urduSize-1);saveQdlSettings();renderChapter()};
+$('topSearch').onclick=()=>$('ayahSearchInput').focus();
 
 function handleGoto(){const v=$('gotoRef').value.trim();const m=v.match(/^(\d{1,3})\s*[:.،/-]\s*(\d{1,3})$/);if(!m){alert('حوالہ اس طرح لکھیں: 2:104');return;}goToAyah(Number(m[1]),Number(m[2]));}
 $('gotoBtn').onclick=handleGoto;$('gotoRef').addEventListener('keydown',e=>{if(e.key==='Enter')handleGoto()});
